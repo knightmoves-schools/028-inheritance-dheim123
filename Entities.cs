@@ -1,40 +1,61 @@
-﻿namespace knightmoves;
-public class Company{
-    private string Name;
-    private string Id;
-    private int Year;
-    private decimal TaxRate;
+namespace knightmoves;
 
-    public Company(string name, string taxId, int yearEstablished, decimal taxRate){
-        Name = name;
-        Id = taxId;
-        Year = yearEstablished;
-        TaxRate = taxRate;
-    }
-}
+public class Ageable
+{
+    protected int Year;
 
-public class Person{
-    private string Name;
-    private string Id;
-    private int Year;
-    private decimal TaxRate;
-
-    public Person(string name, string ssn, int birthYear, decimal taxRate){
-        Name = name;
-        Id = ssn;
-        Year = birthYear;
-        TaxRate = taxRate;
-    }
-}
-
-public class Car{
-    private string Name;
-    private string Id;
-    private int Year;
-
-    public Car(string model, string vin, int year){
-        Name = model;
-        Id = vin;
+    public Ageable(int year)
+    {
         Year = year;
     }
+
+    public int Age()
+    {
+        return DateTime.Now.Year - Year;
+    }
 }
+
+public class Company : Ageable
+{
+    private string Name;
+    private string Id;
+    private decimal TaxRate;
+
+    public Company(string name, string taxId, int yearEstablished, decimal taxRate) 
+        : base(yearEstablished)
+    {
+        Name = name;
+        Id = taxId;
+        TaxRate = taxRate;
+    }
+}
+
+public class Person : Ageable
+{
+    private string Name;
+    private string Id;
+    private decimal TaxRate;
+
+    public Person(string name, string ssn, int birthYear, decimal taxRate) 
+        : base(birthYear)
+    {
+        Name = name;
+        Id = ssn;
+        TaxRate = taxRate;
+    }
+}
+
+public class Car : Ageable
+{
+    private string Name;
+    private string Id;
+
+    public Car(string model, string vin, int year) 
+        : base(year)
+    {
+        Name = model;
+        Id = vin;
+    }
+}
+
+
